@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 364 LibreOffice home screen: one Avalonia app for Windows, macOS and Linux.
+       Plan: docs/plans/cross-platform-home-screen.md
+       Run:     dotnet run (in this folder)
+       Publish: dotnet publish app -c Release -r osx-arm64   (or osx-x64, win-x64, linux-x64) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>LOHome</RootNamespace>
+    <AssemblyName>364LibreOffice</AssemblyName>
+    <Product>364 LibreOffice</Product>
+    <Version>2.0.0</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <!-- LibraryImport (source-generated P/Invoke, AOT-safe) for the Windows shell and macOS Foundation calls in Platform/. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Native AOT: starts fast and needs no .NET runtime on the user's computer. -->
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <TrimMode>full</TrimMode>
+    <!-- Publish output goes to app/publish/<rid>; app/bin/<os> is reserved for the shipped binaries. -->
+    <PublishDir>publish/$(RuntimeIdentifier)/</PublishDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The WPF app (installed on Windows by install.ps1 with csc.exe) shares this folder until milestone 10. -->
+    <Compile Remove="364LibreOffice.cs" />
+    <Compile Remove="build/**;publish/**;bin/**;tests/**" />
+    <AvaloniaResource Include="Assets/**" Exclude="Assets/**/*.txt;Assets/**/*.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+  </ItemGroup>
+</Project>

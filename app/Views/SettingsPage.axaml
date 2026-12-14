@@ -1,0 +1,66 @@
+<!-- The settings page (WPF: BuildSettings, Section, Btn, Note, Strong). The sections are built in SettingsPage.axaml.cs. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LOHome.Views.SettingsPage">
+  <UserControl.Styles>
+    <!-- Section: Card, Line border, radius 8, padding 20,16, 14 apart. -->
+    <Style Selector="Border.section">
+      <Setter Property="Background" Value="{DynamicResource Card}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="20,16" />
+      <Setter Property="Margin" Value="0,0,0,14" />
+    </Style>
+    <Style Selector="TextBlock.note">
+      <Setter Property="Foreground" Value="{DynamicResource Fg2}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+    <Style Selector="TextBlock.strong">
+      <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="Button:pointerover"><Setter Property="Opacity" Value="0.9" /></Style>
+    <Style Selector="Button:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
+
+    <!-- The WPF radio button: a 12 px light circle with a dark dot when chosen, the label 13 at 5 to its right. -->
+    <Style Selector="RadioButton.theme">
+      <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Margin" Value="0,0,22,6" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Panel Width="12" Height="12" VerticalAlignment="Center" Margin="0,1,6,0">
+              <Ellipse Name="Ring" Fill="#F4F4F4" Stroke="#8A8A8A" StrokeThickness="1" />
+              <Ellipse Name="Dot" Width="5" Height="5" Fill="#1A1A1A" IsVisible="False" />
+            </Panel>
+            <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                              VerticalAlignment="Center" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="RadioButton.theme:checked /template/ Ellipse#Dot"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="RadioButton.theme:pointerover /template/ Ellipse#Ring"><Setter Property="Stroke" Value="{DynamicResource Accent}" /></Style>
+  </UserControl.Styles>
+
+  <!-- WPF: MaxWidth 900, left-aligned, so the page is as wide as its longest wrapping text: 889 on the reference
+       (settings.png). Here it is the same on every OS, shrinking with the window: a star column capped at 890. -->
+  <Grid Margin="56,30,56,40">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" MaxWidth="890" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    <StackPanel Name="Root">
+      <TextBlock Name="Title" Classes="fg" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,20" />
+    </StackPanel>
+  </Grid>
+</UserControl>

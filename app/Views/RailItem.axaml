@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:v="using:LOHome.Views">
+  <!-- WPF: Border Margin 6,2 Padding 0,7 CornerRadius 6; hover CardHover, selected Card.
+       Plain icon: glyph 21 in a 32-high box. App icon: 32x32 tile, radius 7, white glyph 17.
+       Label: 11, Fg2, 3 below the icon. Fluent glyphs are drawn 1.2x (see Icons.Scale). -->
+  <ControlTheme x:Key="{x:Type v:RailItem}" TargetType="v:RailItem">
+    <Setter Property="Margin" Value="6,2" />
+    <Setter Property="Padding" Value="0,7" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Bg" Background="{TemplateBinding Background}"
+                CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <StackPanel HorizontalAlignment="Center">
+            <Panel Width="32" Height="32" HorizontalAlignment="Center">
+              <Border Name="PART_Tile" CornerRadius="7" Background="{TemplateBinding Tint}" IsVisible="False" />
+              <TextBlock Name="PART_Glyph" Text="{TemplateBinding Glyph}" FontFamily="{StaticResource IconFont}"
+                         FontSize="25.2" Foreground="{DynamicResource Fg}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+            <TextBlock Text="{TemplateBinding Label}" FontSize="11" Foreground="{DynamicResource Fg2}"
+                       HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,3,0,0" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:tinted /template/ Border#PART_Tile">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:tinted /template/ TextBlock#PART_Glyph">
+      <Setter Property="FontSize" Value="20.4" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="^:pointerover /template/ Border#PART_Bg">
+      <Setter Property="Background" Value="{DynamicResource CardHover}" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_Bg">
+      <Setter Property="Background" Value="{DynamicResource Card}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

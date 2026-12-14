@@ -1,0 +1,81 @@
+<!-- The home page (WPF: BuildMain, Row, ListHeader, CreateCard, Tab). Every size is copied from app/364LibreOffice.cs;
+     icon sizes are the WPF size times Icons.Scale (1.2). The cards and tabs are built in HomePage.axaml.cs,
+     the rows in FileRows.cs (shared with the category pages, styled in FileRows.axaml). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:LOHome.Core"
+             x:Class="LOHome.Views.HomePage">
+  <UserControl.Styles>
+    <!-- Search box: a bare text box inside our own rounded border. -->
+    <Style Selector="TextBox.plain">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="3,0,0,0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+      <Setter Property="CaretBrush" Value="{DynamicResource Fg}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.plain:pointerover, TextBox.plain:focus">
+      <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+    </Style>
+    <Style Selector="TextBox.plain /template/ Border#PART_BorderElement, TextBox.plain:pointerover /template/ Border#PART_BorderElement, TextBox.plain:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- Create new cards -->
+    <Style Selector="Border.card">
+      <Setter Property="Width" Value="196" />
+      <Setter Property="Padding" Value="14" />
+      <Setter Property="Margin" Value="0,0,12,12" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Background" Value="{DynamicResource Card}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Border.card:pointerover"><Setter Property="Background" Value="{DynamicResource CardHover}" /></Style>
+
+    <!-- Recent / Pinned / My files tabs -->
+    <Style Selector="Border.tab">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0,0,0,2" />
+      <Setter Property="Padding" Value="2,6" />
+      <Setter Property="Margin" Value="0,0,22,0" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Border.tab.selected"><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="Border.tab.selected > TextBlock"><Setter Property="FontWeight" Value="SemiBold" /></Style>
+  </UserControl.Styles>
+
+  <StackPanel Margin="56,22,56,40" MaxWidth="1240">
+    <Border Background="{DynamicResource Card}" CornerRadius="6" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+            Height="38" MaxWidth="620" Margin="0,0,0,30">
+      <Grid ColumnDefinitions="40,*">
+        <TextBlock Classes="icon fg2" Text="{x:Static c:Icons.Search}" FontSize="18"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <TextBox Name="Search" Grid.Column="1" Classes="plain" FontSize="14" />
+        <TextBlock Name="Hint" Grid.Column="1" Classes="fg2" FontSize="14" VerticalAlignment="Center"
+                   IsHitTestVisible="False" Margin="3,0,0,0" />
+      </Grid>
+    </Border>
+
+    <TextBlock Name="Greeting" Classes="fg" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,22" />
+
+    <TextBlock Name="CreateHeader" Classes="fg" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
+    <WrapPanel Name="CreateCards" Margin="0,4,0,30" />
+
+    <StackPanel Name="Tabs" Orientation="Horizontal" Margin="0,0,0,8" />
+
+    <!-- Columns follow the WPF RowGrid(): 44, 4*, 4*, 160, 36, 40 -->
+    <Grid ColumnDefinitions="44,4*,4*,160,36,40" Margin="0,6,0,4">
+      <TextBlock Name="NameHeader" Grid.Column="1" Classes="fg2" FontSize="12" />
+      <TextBlock Name="LocationHeader" Grid.Column="2" Classes="fg2" FontSize="12" />
+      <TextBlock Name="ModifiedHeader" Grid.Column="3" Classes="fg2" FontSize="12" />
+    </Grid>
+    <Border Height="1" Background="{DynamicResource Line}" />
+    <StackPanel Name="ListHost" />
+  </StackPanel>
+</UserControl>

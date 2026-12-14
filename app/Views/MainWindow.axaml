@@ -1,0 +1,61 @@
+<!-- Size: the WPF window is 1320x860 and 900x600 at least, counting its frame and title bar;
+     Avalonia sizes count only the inside, which is 1304x821 and 884x561 there. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:LOHome.Views"
+        xmlns:c="using:LOHome.Core"
+        x:Class="LOHome.Views.MainWindow"
+        Title="364 LibreOffice"
+        Width="1304" Height="821" MinWidth="884" MinHeight="561"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="False"
+        Background="{DynamicResource Bg}">
+  <Grid RowDefinitions="Auto,Auto,*" ColumnDefinitions="90,*">
+    <!-- macOS only: our content runs into the title bar, so this strip (the window's background color)
+         holds the traffic-light buttons and the title, like the Windows app's 30-high dark title bar. -->
+    <Border Name="TitleStrip" Grid.ColumnSpan="2" Height="30" Background="{DynamicResource Bg}" IsVisible="False">
+      <TextBlock Text="364 LibreOffice" FontSize="13" Foreground="{DynamicResource Fg2}"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+    </Border>
+
+    <!-- Left rail (WPF: BuildRail) -->
+    <Border Grid.Row="1" Grid.RowSpan="2" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+      <DockPanel LastChildFill="False">
+        <StackPanel Name="RailTop" DockPanel.Dock="Top" Margin="0,14,0,0">
+          <v:RailItem Key="recent" Glyph="{x:Static c:Icons.Home}" />
+          <v:RailItem Key="create" Glyph="{x:Static c:Icons.Add}" />
+          <v:RailItem Key="mine" Glyph="{x:Static c:Icons.Folder}" />
+          <Border Height="1" Background="{DynamicResource Line}" Margin="16,10" />
+          <v:RailItem Key="writer" Glyph="{x:Static c:Icons.Document}" Label="Writer" />
+          <v:RailItem Key="calc" Glyph="{x:Static c:Icons.Table}" Label="Calc" />
+          <v:RailItem Key="impress" Glyph="{x:Static c:Icons.Slideshow}" Label="Impress" />
+          <v:RailItem Key="draw" Glyph="{x:Static c:Icons.Edit}" Label="Draw" />
+        </StackPanel>
+        <StackPanel Name="RailBottom" DockPanel.Dock="Bottom" Margin="0,0,0,14">
+          <v:RailItem Key="open" Glyph="{x:Static c:Icons.OpenFile}" />
+          <v:RailItem Key="settings" Glyph="{x:Static c:Icons.Settings}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- A newer 364 LibreOffice is on GitHub (Core/AppUpdate.cs): shown above the page until updated or "Later". -->
+    <Border Name="UpdateBar" Grid.Row="1" Grid.Column="1" IsVisible="False" Margin="56,14,56,0" MaxWidth="1240"
+            HorizontalAlignment="Stretch" Padding="16,10,10,2" CornerRadius="6" BorderThickness="1"
+            Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}">
+      <DockPanel>
+        <WrapPanel Name="UpdateButtons" DockPanel.Dock="Right" VerticalAlignment="Center" />
+        <TextBlock Name="UpdateText" FontSize="13" Foreground="{DynamicResource Fg}" TextWrapping="Wrap"
+                   VerticalAlignment="Center" Margin="0,0,12,8" />
+      </DockPanel>
+    </Border>
+
+    <!-- Main column: the home and settings pages in MainScroll; the category pages
+         scroll on their own so their + button can float over them. One of the two shows at a time. -->
+    <ScrollViewer Name="MainScroll" Grid.Row="2" Grid.Column="1" VerticalScrollBarVisibility="Auto" />
+    <v:CategoryPage Name="Category" Grid.Row="2" Grid.Column="1" IsVisible="False" />
+
+    <!-- WPF: Toast. Shown by MainWindow.Toast for 4 seconds; clicks pass through it. -->
+    <Border Name="ToastBox" Grid.Row="2" Grid.Column="1" Theme="{StaticResource Toast}" IsVisible="False">
+      <TextBlock Name="ToastLabel" FontSize="13" Foreground="{DynamicResource Fg}" />
+    </Border>
+  </Grid>
+</Window>

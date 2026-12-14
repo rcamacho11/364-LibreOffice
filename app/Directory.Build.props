@@ -1,0 +1,8 @@
+<Project>
+  <!-- Build output goes under app/build, because app/bin/<os> holds the prebuilt apps that setup copies.
+       One folder per project, so the app and its tests (app/tests) don't overwrite each other's restore files. -->
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)build/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)build/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
