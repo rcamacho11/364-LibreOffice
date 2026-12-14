@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+app/build/
+app/publish/
+app/**/bin/
+app/**/obj/
