@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Common" oor:package="org.openoffice.Office">
+ <node oor:name="Misc">
+  <prop oor:name="SymbolStyle"><value>colibre</value></prop>
+  <prop oor:name="ShowTipOfTheDay"><value>false</value></prop>
+ </node>
+ <node oor:name="Save"><node oor:name="Document">
+  <prop oor:name="WarnAlienFormat"><value>false</value></prop>
+ </node></node>
+</oor:component-data>

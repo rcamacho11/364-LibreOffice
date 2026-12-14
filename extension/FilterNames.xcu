@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Filter" oor:package="org.openoffice.TypeDetection">
+ <node oor:name="Filters">
+  <node oor:name="MS Word 2007 XML"><prop oor:name="UIName"><value xml:lang="en-US">Word Document (.docx)</value><value xml:lang="es">Documento de Word (.docx)</value></prop></node>
+  <node oor:name="MS Word 2007 XML Template"><prop oor:name="UIName"><value xml:lang="en-US">Word Template (.dotx)</value><value xml:lang="es">Plantilla de Word (.dotx)</value></prop></node>
+  <node oor:name="MS Word 2007 XML VBA"><prop oor:name="UIName"><value xml:lang="en-US">Word Macro-Enabled Document (.docm)</value><value xml:lang="es">Documento de Word habilitado para macros (.docm)</value></prop></node>
+  <node oor:name="Office Open XML Text"><prop oor:name="UIName"><value xml:lang="en-US">Word Document, ISO standard (.docx)</value><value xml:lang="es">Documento de Word, estándar ISO (.docx)</value></prop></node>
+  <node oor:name="Office Open XML Text Template"><prop oor:name="UIName"><value xml:lang="en-US">Word Template, ISO standard (.dotx)</value><value xml:lang="es">Plantilla de Word, estándar ISO (.dotx)</value></prop></node>
+  <node oor:name="Office Open XML Text VBA"><prop oor:name="UIName"><value xml:lang="en-US">Word Macro-Enabled Document, ISO standard (.docm)</value><value xml:lang="es">Documento de Word habilitado para macros, estándar ISO (.docm)</value></prop></node>
+  <node oor:name="Calc MS Excel 2007 XML"><prop oor:name="UIName"><value xml:lang="en-US">Excel Workbook (.xlsx)</value><value xml:lang="es">Libro de Excel (.xlsx)</value></prop></node>
+  <node oor:name="Calc MS Excel 2007 VBA XML"><prop oor:name="UIName"><value xml:lang="en-US">Excel Macro-Enabled Workbook (.xlsm)</value><value xml:lang="es">Libro de Excel habilitado para macros (.xlsm)</value></prop></node>
+  <node oor:name="Calc MS Excel 2007 XML Template"><prop oor:name="UIName"><value xml:lang="en-US">Excel Template (.xltx)</value><value xml:lang="es">Plantilla de Excel (.xltx)</value></prop></node>
+  <node oor:name="Calc MS Excel 2007 Binary"><prop oor:name="UIName"><value xml:lang="en-US">Excel Binary Workbook (.xlsb)</value><value xml:lang="es">Libro binario de Excel (.xlsb)</value></prop></node>
+  <node oor:name="Calc Office Open XML"><prop oor:name="UIName"><value xml:lang="en-US">Excel Workbook, ISO standard (.xlsx)</value><value xml:lang="es">Libro de Excel, estándar ISO (.xlsx)</value></prop></node>
+  <node oor:name="Calc Office Open XML Template"><prop oor:name="UIName"><value xml:lang="en-US">Excel Template, ISO standard (.xltx)</value><value xml:lang="es">Plantilla de Excel, estándar ISO (.xltx)</value></prop></node>
+  <node oor:name="Calc Office Open XML VBA"><prop oor:name="UIName"><value xml:lang="en-US">Excel Macro-Enabled Workbook, ISO standard (.xlsm)</value><value xml:lang="es">Libro de Excel habilitado para macros, estándar ISO (.xlsm)</value></prop></node>
+  <node oor:name="Impress MS PowerPoint 2007 XML"><prop oor:name="UIName"><value xml:lang="en-US">PowerPoint Presentation (.pptx)</value><value xml:lang="es">Presentación de PowerPoint (.pptx)</value></prop></node>
+  <node oor:name="Impress MS PowerPoint 2007 XML AutoPlay"><prop oor:name="UIName"><value xml:lang="en-US">PowerPoint Show (.ppsx)</value><value xml:lang="es">Presentación con diapositivas de PowerPoint (.ppsx)</value></prop></node>
+  <node oor:name="Impress MS PowerPoint 2007 XML Template"><prop oor:name="UIName"><value xml:lang="en-US">PowerPoint Template (.potx)</value><value xml:lang="es">Plantilla de PowerPoint (.potx)</value></prop></node>
+  <node oor:name="Impress MS PowerPoint 2007 XML VBA"><prop oor:name="UIName"><value xml:lang="en-US">PowerPoint Macro-Enabled Presentation (.pptm)</value><value xml:lang="es">Presentación de PowerPoint habilitada para macros (.pptm)</value></prop></node>
+  <node oor:name="Impress Office Open XML"><prop oor:name="UIName"><value xml:lang="en-US">PowerPoint Presentation, ISO standard (.pptx)</value><value xml:lang="es">Presentación de PowerPoint, estándar ISO (.pptx)</value></prop></node>
+  <node oor:name="Impress Office Open XML Template"><prop oor:name="UIName"><value xml:lang="en-US">PowerPoint Template, ISO standard (.potx)</value><value xml:lang="es">Plantilla de PowerPoint, estándar ISO (.potx)</value></prop></node>
+  <node oor:name="Impress Office Open XML AutoPlay"><prop oor:name="UIName"><value xml:lang="en-US">PowerPoint Show, ISO standard (.ppsx)</value><value xml:lang="es">Presentación con diapositivas de PowerPoint, estándar ISO (.ppsx)</value></prop></node>
+ </node>
+</oor:component-data>

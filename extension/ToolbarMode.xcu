@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="ToolbarMode" oor:package="org.openoffice.Office.UI">
+ <prop oor:name="ActiveWriter"><value>notebookbar.ui</value></prop>
+ <prop oor:name="ActiveCalc"><value>notebookbar.ui</value></prop>
+ <prop oor:name="ActiveImpress"><value>notebookbar.ui</value></prop>
+ <prop oor:name="ActiveDraw"><value>notebookbar.ui</value></prop>
+ <node oor:name="Applications">
+  <node oor:name="Writer"><prop oor:name="Active"><value>notebookbar.ui</value></prop></node>
+  <node oor:name="Calc"><prop oor:name="Active"><value>notebookbar.ui</value></prop></node>
+  <node oor:name="Impress"><prop oor:name="Active"><value>notebookbar.ui</value></prop></node>
+  <node oor:name="Draw"><prop oor:name="Active"><value>notebookbar.ui</value></prop>
+   <node oor:name="Modes"><node oor:name="Tabbed" oor:op="fuse"><prop oor:name="HasMenubar" oor:op="fuse"><value>false</value></prop></node></node>
+  </node>
+ </node>
+</oor:component-data>

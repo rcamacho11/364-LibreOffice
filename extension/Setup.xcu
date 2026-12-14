@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Setup" oor:package="org.openoffice">
+ <node oor:name="Office">
+  <node oor:name="Factories">
+   <node oor:name="com.sun.star.text.TextDocument">
+    <prop oor:name="ooSetupFactoryDefaultFilter"><value>MS Word 2007 XML</value></prop>
+    <prop oor:name="ooSetupFactoryTemplateFile"><value>$(user)/template/364%20LibreOffice%20-%20Word.ott</value></prop>
+   </node>
+   <node oor:name="com.sun.star.sheet.SpreadsheetDocument">
+    <prop oor:name="ooSetupFactoryDefaultFilter"><value>Calc MS Excel 2007 XML</value></prop>
+   </node>
+   <node oor:name="com.sun.star.presentation.PresentationDocument">
+    <prop oor:name="ooSetupFactoryDefaultFilter"><value>Impress MS PowerPoint 2007 XML</value></prop>
+    <prop oor:name="ooSetupFactoryTemplateFile"><value>$(user)/template/364%20LibreOffice%20-%20PowerPoint.otp</value></prop>
+   </node>
+  </node>
+ </node>
+</oor:component-data>

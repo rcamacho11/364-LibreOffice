@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="VCL" oor:package="org.openoffice">
+ <!-- Calibri, Office's font, wherever LibreOffice picks a default font: spreadsheets, drawings, and Writer or Impress
+      documents that do not come from the 364 templates. "en" is also the fallback for Spanish and other Western languages.
+      Calc gets it here instead of from a template: a default Calc template together with the Tabbed ribbon made
+      LibreOffice crash now and then while creating a new spreadsheet (found by tests/visual_check.py).
+      The size (11 pt) is set for new spreadsheets by macros/OfficeFolders.py. -->
+ <node oor:name="DefaultFonts">
+  <node oor:name="en" oor:op="fuse">
+   <prop oor:name="LATIN_TEXT" oor:type="xs:string" oor:op="replace"><value>Calibri;Carlito;Liberation Sans;Arial;Arimo;DejaVu Sans;SansSerif</value></prop>
+   <prop oor:name="LATIN_HEADING" oor:type="xs:string" oor:op="replace"><value>Calibri Light;Calibri;Carlito;Liberation Sans;Arial;Arimo;DejaVu Sans;SansSerif</value></prop>
+   <prop oor:name="LATIN_PRESENTATION" oor:type="xs:string" oor:op="replace"><value>Calibri;Carlito;Liberation Sans;Arial;Arimo;DejaVu Sans;SansSerif</value></prop>
+   <prop oor:name="LATIN_SPREADSHEET" oor:type="xs:string" oor:op="replace"><value>Calibri;Carlito;Liberation Sans;Arial;Arimo;DejaVu Sans;Helvetica;Tahoma;SansSerif</value></prop>
+  </node>
+ </node>
+</oor:component-data>

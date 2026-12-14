@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Accelerators" oor:package="org.openoffice.Office">
+ <node oor:name="PrimaryKeys">
+  <node oor:name="Global">
+      <node oor:name="Q_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:CommandPopup</value></prop></node>
+      <node oor:name="M_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertAnnotation</value></prop></node>
+      <node oor:name="F11_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:BasicIDEAppear</value></prop></node>
+      <node oor:name="F8_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:RunMacro</value></prop></node>
+      <node oor:name="F4_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:CloseWin</value></prop></node>
+      <node oor:name="F12" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SaveAs</value></prop></node>
+      <node oor:name="F12_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Save</value></prop></node>
+      <node oor:name="F12_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Open</value></prop></node>
+  </node>
+  <node oor:name="Modules">
+   <node oor:name="com.sun.star.text.TextDocument">
+      <node oor:name="D_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FontDialog</value></prop></node>
+      <node oor:name="F_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FontDialog</value></prop></node>
+      <node oor:name="D_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:UnderlineDouble</value></prop></node>
+      <node oor:name="POINT_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Grow</value></prop></node>
+      <node oor:name="COMMA_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Shrink</value></prop></node>
+      <node oor:name="EQUAL_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SubScript</value></prop></node>
+      <node oor:name="EQUAL_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SuperScript</value></prop></node>
+      <node oor:name="M_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:IncrementIndent</value></prop></node>
+      <node oor:name="M_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:DecrementIndent</value></prop></node>
+      <node oor:name="T_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:HangingIndent</value><value xml:lang="es">.uno:CenterPara</value></prop></node>
+      <node oor:name="SPACE_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ResetAttributes</value></prop></node>
+      <node oor:name="Q_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ResetAttributes</value></prop></node>
+      <node oor:name="1_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SpacePara1</value></prop></node>
+      <node oor:name="2_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SpacePara2</value></prop></node>
+      <node oor:name="5_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SpacePara15</value></prop></node>
+      <node oor:name="1_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:StyleApply?Style:string=Heading 1&amp;FamilyName:string=ParagraphStyles</value></prop></node>
+      <node oor:name="2_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:StyleApply?Style:string=Heading 2&amp;FamilyName:string=ParagraphStyles</value></prop></node>
+      <node oor:name="3_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:StyleApply?Style:string=Heading 3&amp;FamilyName:string=ParagraphStyles</value></prop></node>
+      <node oor:name="N_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:StyleApply?Style:string=Standard&amp;FamilyName:string=ParagraphStyles</value></prop></node>
+      <node oor:name="F12" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SaveAs</value></prop></node>
+      <node oor:name="F12_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Save</value></prop></node>
+      <node oor:name="F12_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Open</value></prop></node>
+      <node oor:name="F12_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Print</value></prop></node>
+      <node oor:name="L_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:DefaultBullet</value></prop></node>
+      <node oor:name="C_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FormatPaintbrush</value></prop></node>
+      <node oor:name="E_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:TrackChanges</value></prop></node>
+      <node oor:name="F_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertFootnote</value></prop></node>
+      <node oor:name="D_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertEndnote</value></prop></node>
+      <node oor:name="F7_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ThesaurusDialog</value></prop></node>
+      <node oor:name="F5" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:GotoPage</value></prop></node>
+      <node oor:name="8_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ControlCodes</value></prop></node>
+      <node oor:name="F2_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:PrintPreview</value></prop></node>
+      <node oor:name="F4" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Repeat</value></prop></node>
+      <node oor:name="F4_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:RepeatSearch</value></prop></node>
+      <node oor:name="A_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ChangeCaseToUpper</value></prop></node>
+      <node oor:name="D_SHIFT_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertDateField</value></prop></node>
+      <node oor:name="T_SHIFT_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertTimeField</value></prop></node>
+      <node oor:name="P_SHIFT_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertPageNumberField</value></prop></node>
+      <node oor:name="V_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:PasteSpecial</value></prop></node>
+   </node>
+   <node oor:name="com.sun.star.sheet.SpreadsheetDocument">
+      <node oor:name="R_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FillRight</value></prop></node>
+      <node oor:name="EQUAL_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:AutoSum</value></prop></node>
+      <node oor:name="2_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:NumberFormatTime</value></prop></node>
+      <node oor:name="6_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:NumberFormatScientific</value></prop></node>
+      <node oor:name="QUOTELEFT_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:NumberFormatStandard</value></prop></node>
+      <node oor:name="EQUAL_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertCell</value></prop></node>
+      <node oor:name="9_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:HideRow</value></prop></node>
+      <node oor:name="0_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:HideColumn</value></prop></node>
+      <node oor:name="9_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ShowRow</value></prop></node>
+      <node oor:name="0_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ShowColumn</value></prop></node>
+      <node oor:name="2_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Bold</value></prop></node>
+      <node oor:name="3_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Italic</value></prop></node>
+      <node oor:name="4_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Underline</value></prop></node>
+      <node oor:name="5_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Strikeout</value></prop></node>
+      <node oor:name="F11_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Insert</value></prop></node>
+      <node oor:name="F2_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:InsertAnnotation</value></prop></node>
+      <node oor:name="F3_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FunctionDialog</value></prop></node>
+      <node oor:name="F2_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:PrintPreview</value></prop></node>
+      <node oor:name="RIGHT_SHIFT_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Group</value></prop></node>
+      <node oor:name="LEFT_SHIFT_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Ungroup</value></prop></node>
+      <node oor:name="F12" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SaveAs</value></prop></node>
+      <node oor:name="F12_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Save</value></prop></node>
+      <node oor:name="F12_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Open</value></prop></node>
+      <node oor:name="F7_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ThesaurusDialog</value></prop></node>
+      <node oor:name="F_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FormatCellDialog</value></prop></node>
+      <node oor:name="V_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:PasteSpecial</value></prop></node>
+   </node>
+   <node oor:name="com.sun.star.presentation.PresentationDocument">
+      <node oor:name="D_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:DuplicatePage</value></prop></node>
+      <node oor:name="G_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FormatGroup</value></prop></node>
+      <node oor:name="G_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FormatUngroup</value></prop></node>
+      <node oor:name="POINT_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Grow</value></prop></node>
+      <node oor:name="COMMA_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Shrink</value></prop></node>
+      <node oor:name="EQUAL_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SubScript</value></prop></node>
+      <node oor:name="EQUAL_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SuperScript</value></prop></node>
+      <node oor:name="F3_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ChangeCaseRotateCase</value></prop></node>
+      <node oor:name="F_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FontDialog</value></prop></node>
+      <node oor:name="F12" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:SaveAs</value></prop></node>
+      <node oor:name="F12_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Save</value></prop></node>
+      <node oor:name="F12_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Open</value></prop></node>
+      <node oor:name="F4" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:Repeat</value></prop></node>
+      <node oor:name="C_SHIFT_MOD1" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:FormatPaintbrush</value></prop></node>
+      <node oor:name="F7_SHIFT" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:ThesaurusDialog</value></prop></node>
+      <node oor:name="V_MOD1_MOD2" oor:op="replace"><prop oor:name="Command"><value xml:lang="en-US">.uno:PasteSpecial</value></prop></node>
+   </node>
+  </node>
+ </node>
+</oor:component-data>

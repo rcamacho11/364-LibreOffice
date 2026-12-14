@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Events" oor:package="org.openoffice.Office">
+ <!-- OnNew and OnLoad only. Running a macro on OnFocus while the Tabbed ribbon is active crashes LibreOffice
+      when one document closes and another opens (found by tests/visual_check.py). -->
+ <node oor:name="ApplicationEvents"><node oor:name="Bindings">
+  <node oor:name="OnNew" oor:op="replace"><prop oor:name="BindingURL"><value>vnd.sun.star.script:OfficeFolders.py$set_folder?language=Python&amp;location=user</value></prop></node>
+  <node oor:name="OnLoad" oor:op="replace"><prop oor:name="BindingURL"><value>vnd.sun.star.script:OfficeFolders.py$set_folder?language=Python&amp;location=user</value></prop></node>
+ </node></node>
+</oor:component-data>
