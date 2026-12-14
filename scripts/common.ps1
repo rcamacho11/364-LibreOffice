@@ -91,6 +91,7 @@ $ManagedSettings = @(
     @('^/org\.openoffice\.Office\.Impress/Layout/Display$', 'Ruler'),
     @('^/org\.openoffice\.Office\.Impress/Misc/NewDoc$', 'AutoPilot'),
     @('^/org\.openoffice\.Office\.Calc/Formula/Syntax$', 'Grammar'),
+    @('^/org\.openoffice\.Office\.UI/FilePicker/ShowFilterDialog/', 'show'),
     @('^/org\.openoffice\.Setup/Office/Factories/', 'ooSetupFactoryDefaultFilter', 'ooSetupFactoryTemplateFile'),
     @('^/org\.openoffice\.Office\.Recovery/(AutoSave|RecoveryInfo)$', '*'),
     @('^/org\.openoffice\.Office\.Jobs/Jobs/.*UpdateCheck', 'AutoCheckEnabled')
@@ -144,6 +145,27 @@ function Build-Home([string]$Source, [string]$AppDir) {
     }
     Remove-Item $tmp -ErrorAction SilentlyContinue
     $exe
+}
+
+# Puts the start screen app in AppDir and returns the exe's path. Until the new cross-platform app is confirmed on a
+# real Windows PC, the WPF app is compiled here with csc as before; the new one (app\bin\windows in the release ZIP,
+# built by CI) is used with -NewApp, and always once the WPF source is gone (milestone 10 of the plan).
+function Install-Home([string]$Root, [string]$AppDir, [switch]$NewApp) {
+    $wpf = Join-Path $Root 'app\364LibreOffice.cs'
+    if ((Test-Path $wpf) -and -not $NewApp) { return Build-Home -Source (Join-Path $Root 'app') -AppDir $AppDir }
+    $bins = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'windows-arm64', 'windows' } else { @('windows') }   # x64 also runs on ARM64
+    $prebuilt = $bins | ForEach-Object { Join-Path $Root "app\bin\$_" } | Where-Object { Test-Path (Join-Path $_ '364LibreOffice.exe') } | Select-Object -First 1
+    if (-not $prebuilt) {
+        if (Test-Path $wpf) { Write-Warn 'This copy has no prebuilt new app (app\bin\windows), so the WPF app was built instead.'; return Build-Home -Source (Join-Path $Root 'app') -AppDir $AppDir }
+        Fail 'This copy has no 364 LibreOffice app for Windows. Download the release ZIP from GitHub.'
+    }
+    New-Item -ItemType Directory -Force $AppDir | Out-Null
+    # The exe and its libraries are replaced together, so a running copy is closed first.
+    Get-Process 364LibreOffice -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($AppDir, 'OrdinalIgnoreCase') } |
+        ForEach-Object { $_.CloseMainWindow() | Out-Null; if (-not $_.WaitForExit(5000)) { $_.Kill() } }
+    Get-ChildItem $AppDir -Filter '364LibreOffice.old*.exe' -ErrorAction SilentlyContinue | ForEach-Object { try { Remove-Item $_.FullName -ErrorAction Stop } catch { } }
+    Copy-Item (Join-Path $prebuilt '*') $AppDir -Recurse -Force
+    Join-Path $AppDir '364LibreOffice.exe'
 }
 
 function New-Shortcut([string]$Path, [string]$Target, [string]$Arguments, [string]$Description) {
