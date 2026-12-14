@@ -1,5 +1,6 @@
 # Checks that an installed 364 LibreOffice profile really behaves as intended.
 # Run with LibreOffice's own Python:  python.exe verify_config.py <soffice.exe> <profile file URL>
+# (Linux: python3 with python3-uno). On macOS run-tests.sh runs it inside LibreOffice through run_in_office.
 # Starts a private, hidden LibreOffice on that profile, so it never touches a LibreOffice you have open.
 # Prints one PASS/FAIL line per check and exits 1 if anything failed.
 import os
@@ -13,8 +14,6 @@ from com.sun.star.awt import Key, KeyEvent
 from com.sun.star.awt.KeyModifier import MOD1, MOD2, SHIFT
 from com.sun.star.beans import PropertyValue
 
-SOFFICE, PROFILE = sys.argv[1], sys.argv[2]
-PIPE = "lo364_verify_" + uuid.uuid4().hex[:8]
 results = []
 
 
@@ -28,22 +27,30 @@ def check(name, actual, expected):
     print("%s  %-52s %s" % ("PASS" if ok else "FAIL", name, actual if ok else "got %r, expected %r" % (actual, expected)))
 
 
-proc = subprocess.Popen([SOFFICE, "--headless", "--invisible", "--norestore", "--nologo",
-                         "-env:UserInstallation=" + PROFILE, "--accept=pipe,name=%s;urp;" % PIPE])
-local = uno.getComponentContext()
-resolver = local.ServiceManager.createInstanceWithContext("com.sun.star.bridge.UnoUrlResolver", local)
-ctx = None
-for _ in range(120):
-    try:
-        ctx = resolver.resolve("uno:pipe,name=%s;urp;StarOffice.ComponentContext" % PIPE); break
-    except Exception:
-        time.sleep(1)
-if ctx is None:
-    proc.kill(); sys.exit("FAIL  could not start LibreOffice")
-smgr = ctx.ServiceManager
-desktop = smgr.createInstanceWithContext("com.sun.star.frame.Desktop", ctx)
+# Office's font. Computers without Calibri (macOS and Linux usually) show Carlito, its metric-compatible
+# stand-in, which VCL.xcu lists right after it.
+OFFICE_FONTS = ("Calibri",) if sys.platform == "win32" else ("Calibri", "Carlito")
 
-try:
+
+def start(soffice, profile):
+    """Starts a private, hidden LibreOffice on the profile and connects to it."""
+    pipe = "lo364_verify_" + uuid.uuid4().hex[:8]
+    proc = subprocess.Popen([soffice, "--headless", "--invisible", "--norestore", "--nologo",
+                             "-env:UserInstallation=" + profile, "--accept=pipe,name=%s;urp;" % pipe])
+    local = uno.getComponentContext()
+    resolver = local.ServiceManager.createInstanceWithContext("com.sun.star.bridge.UnoUrlResolver", local)
+    for _ in range(120):
+        try:
+            return proc, resolver.resolve("uno:pipe,name=%s;urp;StarOffice.ComponentContext" % pipe)
+        except Exception:
+            time.sleep(1)
+    proc.kill(); sys.exit("FAIL  could not start LibreOffice")
+
+
+def run(ctx):
+    smgr = ctx.ServiceManager
+    desktop = smgr.createInstanceWithContext("com.sun.star.frame.Desktop", ctx)
+
     # --- the extension is installed --------------------------------------------------------
     em = ctx.getValueByName("/singletons/com.sun.star.deployment.ExtensionManager")
     ids = [e.getIdentifier().Value for e in em.getDeployedExtensions("user", None, None)]
@@ -67,6 +74,18 @@ try:
     check("Impress ruler hidden", cfg("/org.openoffice.Office.Impress/Layout/Display", "Ruler"), False)
     check("Impress template picker off", cfg("/org.openoffice.Office.Impress/Misc/NewDoc", "AutoPilot"), False)
     check("Calc Excel formula syntax", cfg("/org.openoffice.Office.Calc/Formula/Syntax", "Grammar"), 1)
+    # Every filter that would stop on an options dialog when a file is opened (Text Import for .csv, character set
+    # for .txt and .dbf, ...) has it turned off. Found from LibreOffice itself, so a new one in a later version fails here.
+    filters = cp.createInstanceWithArguments("com.sun.star.configuration.ConfigurationAccess",
+                                             (pv("nodepath", "/org.openoffice.TypeDetection.Filter/Filters"),))
+    dialogs = cp.createInstanceWithArguments("com.sun.star.configuration.ConfigurationAccess",
+                                             (pv("nodepath", "/org.openoffice.Office.UI/FilePicker/ShowFilterDialog"),))
+    shown = []
+    for f in filters.getElementNames():  # looked up by name: some names have a "/", which a path cannot hold
+        node = filters.getByName(f)
+        if node.getPropertyValue("UIComponent") and "IMPORT" in node.getPropertyValue("Flags"):
+            if not dialogs.hasByName(f) or dialogs.getByName(f).getPropertyValue("show"): shown.append(f)
+    check("no options dialog when opening any file type", shown, [])
 
     # --- saving -----------------------------------------------------------------------------
     F = "/org.openoffice.Setup/Office/Factories/"
@@ -76,7 +95,14 @@ try:
     check("AutoSave on", cfg("/org.openoffice.Office.Recovery/AutoSave", "Enabled"), True)
     check("AutoSave saves the document itself", cfg("/org.openoffice.Office.Recovery/AutoSave", "UserAutoSaveEnabled"), True)
     check("AutoSave every minute", cfg("/org.openoffice.Office.Recovery/AutoSave", "TimeIntervall"), 1)
-    check("built-in update check off (scheduled task does it)", cfg("/org.openoffice.Office.Jobs/Jobs/UpdateCheck/Arguments", "AutoCheckEnabled"), False)
+    # Windows: the scheduled task updates LibreOffice. macOS and Linux have no updater, so LibreOffice's own check stays on.
+    if sys.platform == "win32":
+        check("built-in update check off (scheduled task does it)", cfg("/org.openoffice.Office.Jobs/Jobs/UpdateCheck/Arguments", "AutoCheckEnabled"), False)
+    else:
+        # Linux distribution builds leave the update check out entirely; the package manager updates them.
+        try: auto = cfg("/org.openoffice.Office.Jobs/Jobs/UpdateCheck/Arguments", "AutoCheckEnabled")
+        except Exception: auto = "not in this build"
+        check("built-in update check not turned off", auto in (True, "not in this build"), True)
 
     # Asked for in English explicitly: the names shown follow LibreOffice's language.
     def ui(name): return cfg("/org.openoffice.TypeDetection.Filter/Filters/" + name, "UIName", "en-US")
@@ -132,7 +158,7 @@ try:
     doc.close(True)
     doc = new("scalc")
     st = doc.StyleFamilies.getByName("CellStyles").getByName("Default")
-    check("new Excel workbook font", st.CharFontName, "Calibri")
+    check("new Excel workbook font", st.CharFontName in OFFICE_FONTS, True)
     # The 11 pt comes from the OnNew macro, which LibreOffice does not run for hidden documents:
     # visual_check.py checks it on screen.
     check("new Excel workbook not marked as changed", doc.isModified(), False)
@@ -142,14 +168,46 @@ try:
     doc = new("sdraw")
     gs = doc.StyleFamilies.getByName("graphics")
     st = gs.getByName("standard") if gs.hasByName("standard") else gs.getByName("Default Drawing Style")
-    check("new drawing font", st.CharFontName, "Calibri")
+    check("new drawing font", st.CharFontName in OFFICE_FONTS, True)
     doc.close(True)
-finally:
-    try: desktop.terminate()
-    except Exception: pass
-    try: proc.wait(60)
-    except Exception: proc.kill()
 
-failed = results.count(False)
-print("\n%d checks, %d failed" % (len(results), failed))
-sys.exit(1 if failed else 0)
+
+def summary():
+    failed = results.count(False)
+    print("\n%d checks, %d failed" % (len(results), failed))
+    return failed
+
+
+def run_in_office(*args):
+    """Macro entry for macOS, where LibreOffice's Python only runs inside LibreOffice: run-tests.sh copies
+    this file into the test profile and starts LibreOffice with it. Results go to the file in LO364_RESULT.
+    Runs on LibreOffice's main thread: pyuno cannot build UNO structs (KeyEvent) on a thread of its own."""
+    import traceback
+    out = os.environ["LO364_RESULT"]
+    saved = sys.stdout
+    with open(out + ".part", "w", encoding="utf-8") as f:
+        sys.stdout = f
+        try:
+            run(XSCRIPTCONTEXT.getComponentContext())
+            summary()
+        except Exception:
+            results.append(False); print("FAIL  checks stopped: " + traceback.format_exc().replace("\n", " | "))
+        finally:
+            sys.stdout = saved
+    os.replace(out + ".part", out)
+    try: XSCRIPTCONTEXT.getDesktop().terminate()
+    except Exception: pass
+
+
+g_exportedScripts = (run_in_office,)
+
+if __name__ == "__main__":
+    proc, ctx = start(sys.argv[1], sys.argv[2])
+    try:
+        run(ctx)
+    finally:
+        try: ctx.ServiceManager.createInstanceWithContext("com.sun.star.frame.Desktop", ctx).terminate()
+        except Exception: pass
+        try: proc.wait(60)
+        except Exception: proc.kill()
+    sys.exit(1 if summary() else 0)
