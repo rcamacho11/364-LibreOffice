@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="UI" oor:package="org.openoffice.Office">
+ <!-- Excel opens a .csv, .tsv or .txt straight away; LibreOffice stops on an import options dialog for every filter
+      that has one (the "Always show on import" box in the Text Import dialog). Skip them all: the filters then use
+      their last settings, which default to automatic character set and detected separator. Ticking the box again in
+      a dialog (Insert > Sheet from File still shows it) brings it back for that user. -->
+ <node oor:name="FilePicker"><node oor:name="ShowFilterDialog">
+  <node oor:name="Text - txt - csv (StarCalc)" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="dBase" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="DIF" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="Lotus" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="HTML (StarCalc)" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="calc_HTML_WebQuery" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="Text (encoded)" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="Text (encoded) (StarWriter/Web)" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+  <node oor:name="Text (encoded) (StarWriter/GlobalDocument)" oor:op="replace"><prop oor:name="show"><value>false</value></prop></node>
+ </node></node>
+</oor:component-data>
