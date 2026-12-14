@@ -1,0 +1,39 @@
+<!-- A category page: Writer, Calc, Impress or Draw (WPF: BuildCategoryPage, BuildFab, ShowCategory, RenderCategory).
+     The page scrolls; the round + button floats over its bottom-right corner and stays put, as in WPF,
+     where it sits on the root grid over the main ScrollViewer. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:LOHome.Core"
+             x:Class="LOHome.Views.CategoryPage">
+  <UserControl.Styles>
+    <!-- WPF: DropShadowEffect { BlurRadius = 16, ShadowDepth = 3, Opacity = 0.45 }, black, toward the bottom right (315°). -->
+    <Style Selector="Border#Fab">
+      <Setter Property="BoxShadow" Value="2.1 2.1 16 0 #73000000" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Border#Fab:pointerover"><Setter Property="Opacity" Value="0.88" /></Style>
+  </UserControl.Styles>
+
+  <Grid>
+    <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="56,30,56,110" MaxWidth="1240">
+        <TextBlock Name="Title" Classes="fg" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,18" />
+        <!-- Same header as the home page (WPF: ListHeader); columns follow FileRows.Columns -->
+        <Grid ColumnDefinitions="44,4*,4*,160,36,40" Margin="0,6,0,4">
+          <TextBlock Name="NameHeader" Grid.Column="1" Classes="fg2" FontSize="12" />
+          <TextBlock Name="LocationHeader" Grid.Column="2" Classes="fg2" FontSize="12" />
+          <TextBlock Name="ModifiedHeader" Grid.Column="3" Classes="fg2" FontSize="12" />
+        </Grid>
+        <Border Height="1" Background="{DynamicResource Line}" />
+        <StackPanel Name="ListHost" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <Border Name="Fab" Width="60" Height="60" CornerRadius="30" Margin="0,0,36,32"
+            HorizontalAlignment="Right" VerticalAlignment="Bottom">
+      <!-- WPF FontSize 24; the Fluent plus is drawn at 26, not 24 x Icons.Scale, so its arms are 20 px across as in writer-files.png. -->
+      <TextBlock Classes="icon" Text="{x:Static c:Icons.Add}" FontSize="26" Foreground="White"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</UserControl>

@@ -7,6 +7,9 @@
     automatic LibreOffice updates, and that step can be skipped with -NoAutoUpdate.
     Safe to run again: every step replaces what an earlier run put there.
 
+    -NewApp installs the new cross-platform start screen from the release ZIP (app\bin\windows) instead of
+    compiling the WPF one, for trying it before it replaces the WPF app (docs/plans/cross-platform-home-screen.md).
+
     The path parameters exist so the test suite can install into a throwaway profile and folders.
     Normal users never need them.
 #>
@@ -18,6 +21,7 @@ param(
     [string]$DocumentsDir = [Environment]::GetFolderPath('MyDocuments'),
     [switch]$NoAutoUpdate,
     [switch]$NoShortcuts,
+    [switch]$NewApp,             # install the new cross-platform start screen (app\bin\windows) instead of the WPF one
     [switch]$Unattended          # never wait for a key press (used by tests)
 )
 
@@ -98,10 +102,10 @@ foreach ($d in 'Documents', 'Workbooks', 'Presentations', 'Drawings') {
 Write-Ok (Join-Path $DocumentsDir 'Office Files')
 
 # 8. The 364 LibreOffice app ----------------------------------------------------------------------
-Write-Step 'Building the 364 LibreOffice app'
+Write-Step 'Adding the 364 LibreOffice app'
 $oldRemoved = Remove-OldNames -ProfileDir $ProfileDir -DesktopDir $DesktopDir -StartMenuDir $StartMenuDir -IncludeOldApp:(-not $PSBoundParameters.ContainsKey('AppDir'))
 if ($oldRemoved) { Write-Info "Removed $oldRemoved item(s) left from the older LibreOffice Home version" }
-$exe = Build-Home -Source (Join-Path $Root 'app') -AppDir $AppDir
+$exe = Install-Home -Root $Root -AppDir $AppDir -NewApp:$NewApp
 Write-Ok $exe
 
 if (-not $NoShortcuts) {

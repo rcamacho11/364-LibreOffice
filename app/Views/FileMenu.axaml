@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- The file menu (WPF: FileMenu, MenuTemplate, MenuItemTemplate, Sep, Mi): Microsoft-365 style, rounded and themed,
+       with no light icon gutter. Menu: Card, Line border, radius 8, padding 4, at least 230 wide.
+       Item: padding 10,7,16,7, radius 5, CardHover when highlighted; glyph 15 (x1.2) in a 28-wide column, text 13.
+       Separator: 1 high, Line, margin 8,4 (and 0,3 around it). -->
+  <ControlTheme x:Key="FileMenu" TargetType="ContextMenu">
+    <Setter Property="Background" Value="{DynamicResource Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MinWidth" Value="230" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}" MinWidth="{TemplateBinding MinWidth}">
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"
+                          KeyboardNavigation.TabNavigation="Continue" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="FileMenuItem" TargetType="MenuItem">
+    <Setter Property="Padding" Value="10,7,16,7" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Bg" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <StackPanel Orientation="Horizontal">
+            <ContentPresenter Content="{TemplateBinding Icon}" Width="28" VerticalAlignment="Center" />
+            <ContentPresenter Name="PART_HeaderPresenter" Content="{TemplateBinding Header}" VerticalAlignment="Center"
+                              Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#PART_Bg"><Setter Property="Background" Value="{DynamicResource CardHover}" /></Style>
+    <Style Selector="^:selected /template/ Border#PART_Bg"><Setter Property="Background" Value="{DynamicResource CardHover}" /></Style>
+  </ControlTheme>
+
+  <!-- WPF's menu Separator keeps its default 0,3 margin around the templated 8,4 line: 15 high in all, as in file-menu.png. -->
+  <ControlTheme x:Key="FileMenuSeparator" TargetType="Separator">
+    <Setter Property="Margin" Value="0,3" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Height="1" Background="{DynamicResource Line}" Margin="8,4" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- The toast (WPF: Toast): Card, Line border, radius 8, padding 16,10, 28 above the bottom, a soft shadow. -->
+  <ControlTheme x:Key="Toast" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="16,10" />
+    <Setter Property="Margin" Value="0,0,0,28" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <!-- WPF: DropShadowEffect { BlurRadius = 14, ShadowDepth = 2, Opacity = 0.4 } -->
+    <Setter Property="BoxShadow" Value="1.4 1.4 14 0 #66000000" />
+  </ControlTheme>
+</ResourceDictionary>

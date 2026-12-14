@@ -1,0 +1,32 @@
+<!-- Styles the home and category pages share: text colors, icon fonts and the file rows (WPF: Row).
+     Included by App.axaml. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="TextBlock.fg"><Setter Property="Foreground" Value="{DynamicResource Fg}" /></Style>
+  <Style Selector="TextBlock.fg2"><Setter Property="Foreground" Value="{DynamicResource Fg2}" /></Style>
+  <Style Selector="TextBlock.icon"><Setter Property="FontFamily" Value="{StaticResource IconFont}" /></Style>
+  <Style Selector="TextBlock.icon.filled"><Setter Property="FontFamily" Value="{StaticResource IconFontFilled}" /></Style>
+
+  <!-- File rows: the pin and the "..." button show on hover; a pinned file's pin always shows, in the accent color. -->
+  <Style Selector="Border.row">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Border.row:pointerover, Border.row.menu-open"><Setter Property="Background" Value="{DynamicResource CardHover}" /></Style>
+  <Style Selector="TextBlock.pin">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource Fg2}" />
+  </Style>
+  <Style Selector="TextBlock.pin.pinned">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Border.row:pointerover TextBlock.pin, Border.row.menu-open TextBlock.pin"><Setter Property="Opacity" Value="1" /></Style>
+  <Style Selector="Border.more">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.row:pointerover Border.more, Border.row.menu-open Border.more"><Setter Property="Opacity" Value="1" /></Style>
+  <Style Selector="Border.more:pointerover"><Setter Property="Background" Value="{DynamicResource Line}" /></Style>
+</Styles>

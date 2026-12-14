@@ -1,0 +1,185 @@
+# The 364 LibreOffice home screen (app/): tests on all three OSes, then a Native AOT build per OS.
+# A tag such as v2.0.0 also makes a GitHub release whose ZIP holds the whole project plus the built apps
+# in app/bin/<os>/, so Install.cmd / Install.command work offline and nothing is compiled on the user's computer.
+# Plan: docs/plans/cross-platform-home-screen.md (milestone 8).
+name: App
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths: ['app/**', 'scripts/**', '.github/workflows/app.yml']
+  pull_request:
+    paths: ['app/**', 'scripts/**', '.github/workflows/app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Unit and headless UI tests
+        run: dotnet test app/tests -c Release
+
+  windows:
+    name: Build for Windows (${{ matrix.rid }})
+    needs: test
+    strategy:
+      matrix:
+        rid: [win-x64, win-arm64]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish (Native AOT)
+        run: dotnet publish app/364LibreOffice.csproj -c Release -r ${{ matrix.rid }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.rid }}
+          # The exe and the native libraries it loads (Skia, HarfBuzz, ANGLE); no debug symbols.
+          path: |
+            app/publish/${{ matrix.rid }}/*
+            !app/publish/${{ matrix.rid }}/*.pdb
+          if-no-files-found: error
+
+  linux:
+    name: Build for Linux (${{ matrix.rid }})
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - rid: linux-x64
+            runner: ubuntu-22.04        # an older glibc, so the binary runs on more distributions
+          - rid: linux-arm64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Native AOT tools
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+      - name: Publish (Native AOT)
+        run: dotnet publish app/364LibreOffice.csproj -c Release -r ${{ matrix.rid }}
+      - name: Starts and draws a window (Xvfb)
+        run: |
+          sudo apt-get install -y xvfb
+          mkdir -p "$RUNNER_TEMP/demo" && echo x > "$RUNNER_TEMP/demo/Report.docx"
+          LOHOME_DEMO_ROOT="$RUNNER_TEMP/demo" LOHOME_TEST_LANG=en LOHOME_TEST_SNAPSHOT="$RUNNER_TEMP/linux.png" \
+            timeout 60 xvfb-run -a app/publish/${{ matrix.rid }}/364LibreOffice --show=writer
+          test -s "$RUNNER_TEMP/linux.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.rid }}
+          path: |
+            app/publish/${{ matrix.rid }}/*
+            !app/publish/${{ matrix.rid }}/*.dbg
+            !app/publish/${{ matrix.rid }}/*.pdb
+          if-no-files-found: error
+
+  macos:
+    name: Build for macOS (universal)
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish for Apple silicon and Intel, joined into one app
+        run: app/tools/make-mac-app.sh --universal --out "$RUNNER_TEMP/macos"
+      - name: Starts and draws a window
+        run: |
+          mkdir -p "$RUNNER_TEMP/demo" && echo x > "$RUNNER_TEMP/demo/Report.docx"
+          LOHOME_DEMO_ROOT="$RUNNER_TEMP/demo" LOHOME_TEST_LANG=en LOHOME_TEST_SNAPSHOT="$RUNNER_TEMP/mac.png" \
+            "$RUNNER_TEMP/macos/364 LibreOffice.app/Contents/MacOS/364LibreOffice" --show=writer
+          test -s "$RUNNER_TEMP/mac.png"
+      # Zipped with ditto so the bundle keeps its symlinks, permissions and signature.
+      - name: Zip the app
+        run: ditto -c -k --keepParent "$RUNNER_TEMP/macos/364 LibreOffice.app" "$RUNNER_TEMP/364-LibreOffice-macos.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-macos
+          path: ${{ runner.temp }}/364-LibreOffice-macos.zip
+          if-no-files-found: error
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      # Installed apps compare their own version (the csproj's) with the latest tag to offer an update, and
+      # setup records description.xml's: all three must agree, or every user would be offered this release forever.
+      - name: Check the tag matches the project version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          app=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' app/364LibreOffice.csproj)
+          ext=$(sed -n 's:.*<version value="\([^"]*\)"/>.*:\1:p' extension/description.xml)
+          echo "tag $tag, app $app, extension $ext"
+          [ "$tag" = "$app" ] && [ "$tag" = "$ext" ] || { echo "::error::Set <Version> in app/364LibreOffice.csproj and <version> in extension/description.xml to $tag"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      # The layout install.ps1 and install.sh look for: app/bin/windows (x64), app/bin/windows-arm64,
+      # app/bin/macos/364 LibreOffice.app, app/bin/linux-x64, app/bin/linux-arm64.
+      - name: Put the apps in app/bin
+        run: |
+          mkdir -p app/bin/windows app/bin/windows-arm64 app/bin/macos app/bin/linux-x64 app/bin/linux-arm64
+          cp -R artifacts/app-win-x64/. app/bin/windows/
+          cp -R artifacts/app-win-arm64/. app/bin/windows-arm64/
+          cp -R artifacts/app-linux-x64/. app/bin/linux-x64/
+          cp -R artifacts/app-linux-arm64/. app/bin/linux-arm64/
+          chmod +x app/bin/linux-*/364LibreOffice
+          (cd app/bin/macos && unzip -q ../../../artifacts/app-macos/364-LibreOffice-macos.zip)
+          rm -rf artifacts
+      - name: Make the release ZIP
+        run: |
+          name="364-LibreOffice-${GITHUB_REF_NAME}"
+          mkdir "/tmp/$name"
+          git ls-files -z | xargs -0 -I{} cp --parents {} "/tmp/$name/"
+          cp -R app/bin "/tmp/$name/app/"
+          (cd /tmp && zip -qry "$GITHUB_WORKSPACE/$name.zip" "$name")
+      # Installed apps only install a ZIP signed with a key whose public half is in app/Core/AppUpdate.cs (PublicKeys).
+      # The private key is the UPDATE_SIGNING_KEY secret (PEM, P-256). No secret, or a key the apps don't know: no release.
+      - name: Sign the release ZIP
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          zip="364-LibreOffice-${GITHUB_REF_NAME}.zip"
+          [ -n "$UPDATE_SIGNING_KEY" ] || { echo "::error::The UPDATE_SIGNING_KEY secret is not set (see SETUP.md, Releasing)"; exit 1; }
+          umask 077; key=$(mktemp); printf '%s\n' "$UPDATE_SIGNING_KEY" > "$key"
+          pub=$(openssl ec -in "$key" -pubout -outform DER 2>/dev/null | base64 -w0)
+          grep -qF "\"$pub\"" app/Core/AppUpdate.cs || { rm -f "$key"; echo "::error::UPDATE_SIGNING_KEY's public key is not in AppUpdate.PublicKeys"; exit 1; }
+          openssl dgst -sha256 -sign "$key" -out "$zip.sig" "$zip"
+          openssl ec -in "$key" -pubout -out pub.pem 2>/dev/null; rm -f "$key"
+          openssl dgst -sha256 -verify pub.pem -signature "$zip.sig" "$zip"
+      # Published as the latest release: every install is offered it within a day. To stage it, edit the notes to add a
+      # line "rollout: 10%" (raise it later); to try it on beta installs first, mark it a pre-release. See SETUP.md, Releasing.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="364-LibreOffice-${GITHUB_REF_NAME}.zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sig" --title "364 LibreOffice ${GITHUB_REF_NAME}" --generate-notes

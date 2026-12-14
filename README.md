@@ -6,9 +6,10 @@
 
 **LibreOffice, set up to look and work like Microsoft 365.**<br>
 One click turns a fresh LibreOffice into something a Word, Excel and PowerPoint user already knows: the ribbon, the shortcuts, the file types, AutoSave, and a Microsoft-365-style start screen.<br>
-Windows · LibreOffice 7.6+ · PowerShell · C# / WPF · Python (UNO)
+Windows · macOS · Linux · LibreOffice 7.6+ · PowerShell · Bash · C# / WPF · Python (UNO)
 
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![macOS and Linux](https://img.shields.io/badge/macOS%20%7C%20Linux-LibreOffice%20setup-5B6270?logo=linux&logoColor=white)
 ![LibreOffice 7.6+](https://img.shields.io/badge/LibreOffice-7.6%2B-18A303?logo=libreoffice&logoColor=white)
 ![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white)
 ![C# WPF](https://img.shields.io/badge/C%23-WPF-512BD4?logo=dotnet&logoColor=white)
@@ -16,7 +17,7 @@ Windows · LibreOffice 7.6+ · PowerShell · C# / WPF · Python (UNO)
 ![No admin needed](https://img.shields.io/badge/admin-only%20for%20auto%20updates-5B6270)
 ![Cost: free](https://img.shields.io/badge/cost-free-3A8F36)
 
-**[Set it up](SETUP.md)** on a Windows computer in about two minutes
+**[Set it up](SETUP.md)** on a Windows, Mac or Linux computer in about two minutes
 
 [Overview](#overview) · [Features](#features) · [Screens](#screens) · [How it works](#how-it-works) · [Shortcuts](#keyboard-shortcuts) · [Install](#install) · [Testing](#testing) · [Design notes](#design-notes-and-limitations) · [Roadmap](#roadmap)
 
@@ -222,11 +223,15 @@ The ones Office users reach for first. The full list is in [`extension/Accelerat
 
 The full guide, with what each step changes, options, languages and troubleshooting, is in **[SETUP.md](SETUP.md)**. To remove everything except your documents, double-click **`Uninstall.cmd`**.
 
+On **macOS** double-click **`Install.command`**; on **Linux** run `./Install.command` in a terminal. They make the same LibreOffice changes and add the same start screen app (from the release ZIP); automatic updates are Windows-only ([details](SETUP.md#macos-and-linux)).
+
 ## Testing
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests\run-tests.ps1
 ```
+
+On macOS and Linux, `bash tests/run-tests.sh` runs the same checks except the app's (on macOS from inside LibreOffice, the only place macOS lets LibreOffice's Python run).
 
 The suite installs into a **brand-new, throwaway LibreOffice profile** and folders under `tests\out`, so it never touches your own setup. It runs in about three minutes and briefly opens LibreOffice windows.
 
@@ -241,15 +246,16 @@ The suite installs into a **brand-new, throwaway LibreOffice profile** and folde
 
 ```text
 364-LibreOffice/
-├── Install.cmd / Uninstall.cmd   # double-click entry points
+├── Install.cmd / Uninstall.cmd   # double-click entry points (Windows)
+├── Install.command / Uninstall.command  # the same for macOS and Linux
 ├── SETUP.md                      # the setup guide
 ├── extension/                    # the LibreOffice extension, as source (.xcu files + manifest)
 ├── templates/                    # Calibri templates for Writer and Impress
 ├── macros/OfficeFolders.py       # points Save As at Documents\Office Files
 ├── app/                          # the 364 LibreOffice app: one C# file and its icon
 ├── autoupdate/                   # update.ps1 and the scheduled-task setup
-├── scripts/                      # install.ps1, uninstall.ps1, common.ps1
-├── tests/                        # run-tests.ps1, checks inside LibreOffice, screenshots
+├── scripts/                      # install.ps1, uninstall.ps1, common.ps1; install.sh, uninstall.sh, common.sh, lo364.pl
+├── tests/                        # run-tests.ps1 and run-tests.sh, checks inside LibreOffice, screenshots
 ├── tools/make_templates.py       # rebuilds the templates
 └── docs/assets/readme/           # logo and screenshots used here
 ```
@@ -266,7 +272,7 @@ Choices made on purpose, and what's left:
 - **Clearing saved settings is opinionated.** If the user picked the Standard toolbar before, setup puts the ribbon back. A backup of the settings file is kept.
 - **No Calc template.** A default Calc template together with the Tabbed ribbon made LibreOffice crash now and then while creating a new spreadsheet. The tests isolated it step by step: the ribbon alone, or the template alone, never crashed. Calc now gets Calibri from LibreOffice's default-font setting, and the Office Files macro sets 11 pt when a new workbook opens.
 - **Calibri, not Aptos.** Microsoft 365 switched its default font to Aptos in 2024, but Aptos only comes with Microsoft 365 and can't be shipped here. Calibri, the Office default before that, is part of Windows.
-- **Windows only.** The extension would work on macOS and Linux, but the installer, the app and the updates are Windows-specific.
+- **One app for three systems.** The start screen is being rebuilt with Avalonia, which draws every pixel itself, so it looks the same on Windows, macOS and Linux ([plan](docs/plans/cross-platform-home-screen.md)). Until that version is confirmed on a real Windows PC, Windows setup keeps compiling the original WPF app; `Install.cmd -NewApp` (with the release ZIP) installs the new one to try it. Automatic updates stay Windows-only.
 - **No OneNote.** LibreOffice has no OneNote equivalent and can't open `.one` files. Visio files open in Draw but can't be saved back as Visio.
 - **"Share" depends on Windows.** It opens the Windows share sheet, which offers what Windows offers on that computer.
 

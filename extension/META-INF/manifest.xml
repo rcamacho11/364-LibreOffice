@@ -13,4 +13,5 @@
  <manifest:file-entry manifest:full-path="FilterNames.xcu" manifest:media-type="application/vnd.sun.star.configuration-data"/>
  <manifest:file-entry manifest:full-path="VCL.xcu" manifest:media-type="application/vnd.sun.star.configuration-data"/>
  <manifest:file-entry manifest:full-path="CalcWindowState.xcu" manifest:media-type="application/vnd.sun.star.configuration-data"/>
+ <manifest:file-entry manifest:full-path="UI.xcu" manifest:media-type="application/vnd.sun.star.configuration-data"/>
 </manifest:manifest>

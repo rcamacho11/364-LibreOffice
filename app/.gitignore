@@ -1,0 +1,4 @@
+# Build output, and the apps CI builds for the release ZIP (app/bin/<os>, see .github/workflows/app.yml).
+build/
+publish/
+bin/
